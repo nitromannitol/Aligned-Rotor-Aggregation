@@ -232,7 +232,7 @@ theorem chart_affine {CL C ρ r T D h₀ : ℝ} {b : ℂ → ℂ} {Φ₁ Φ₂ :
 
 /-- The point of the chart over a point of the plane near `z`. -/
 theorem chart_point {a T c₁ r : ℝ} {z x : ℂ} (hr : 0 < r) (hT : 100 ≤ T) (hc : c₁ ≤ 1 / 100)
-    (ha : 98 / 100 * r ≤ a) (har : a ≤ r) (hz1 : (1 - c₁) * r ≤ ‖z‖) (hz2 : ‖z‖ ≤ a - 50 * T)
+    (_ha : 98 / 100 * r ≤ a) (har : a ≤ r) (hz1 : (1 - c₁) * r ≤ ‖z‖) (hz2 : ‖z‖ ≤ a - 50 * T)
     (hx : ‖x - z‖ ≤ 11 * T) :
     let y : ℂ := (a : ℂ) * z / (‖z‖ : ℂ)
     let h₀ : ℝ := a * Real.log (a / ‖z‖)

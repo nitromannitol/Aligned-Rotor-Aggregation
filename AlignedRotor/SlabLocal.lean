@@ -220,7 +220,7 @@ def Period (C : ℝ) (τ : Z2) (x₀ : ℂ) (σ H : ℝ) (v : Z2 → ℤ) : Prop
 
 /-- The energy of a ball. -/
 theorem energy_ball (hτ : Int.gcd (τ 0) (τ 1) = 1) (hv : IsSlabSolution τ x₀ σ H v) (hE : Period C τ x₀ σ H v)
-    (hC : 0 ≤ C) (hH : 0 ≤ H) (z : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) (hz : |height (normal τ) x₀ z| + ρ ≤ H + 5) :
+    (_hC : 0 ≤ C) (_hH : 0 ≤ H) (z : ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ) (hz : |height (normal τ) x₀ z| + ρ ≤ H + 5) :
     ∑ x ∈ latBall z ρ, ∑ i, diff (slabError τ x₀ σ v) i x ^ 2 ≤ C * H * (2 * ρ + ‖toC τ‖) := by
   have hp := (tau_facts hτ).1
   set p := ‖toC τ‖ with hpd
@@ -709,7 +709,7 @@ theorem parts_smooth {g g' ψ : ℂ → ℝ} (d : ℂ) (hg : Differentiable ℝ 
   exact h
 
 /-- `∫ Q Δφ = ∫ φ`. -/
-theorem parts_quad (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hc : HasCompactSupport φ) {e : ℂ} (he : ‖e‖ = 1) (x₀ : ℂ)
+theorem parts_quad (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hc : HasCompactSupport φ) {e : ℂ} (_he : ‖e‖ = 1) (x₀ : ℂ)
     (σ : ℝ) (d : ℂ) :
     ∫ z, quad σ (height e x₀ z) * der (der φ d) d z = (e.re * d.re + e.im * d.im) ^ 2 * ∫ z, φ z := by
   set n := e.re * d.re + e.im * d.im with hn
@@ -719,7 +719,7 @@ theorem parts_quad (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hc : HasCompactSuppor
     intro z
     have e1 : (fun w => height e x₀ w) = fun w => L w - L x₀ := by
       funext w
-      simp only [height_eq, hL, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, Complex.reCLM_apply,
+      simp only [height_eq, hL, add_apply, smul_apply, Complex.reCLM_apply,
         Complex.imCLM_apply, smul_eq_mul]
       ring
     rw [e1]
@@ -735,7 +735,7 @@ theorem parts_quad (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hc : HasCompactSuppor
     exact h1.comp_hasFDerivAt z (hh z)
   have s1 : ∫ z, quad σ (height e x₀ z) * der (der φ d) d z = -∫ z, (height e x₀ z + σ) * n * der φ d z := by
     refine parts_smooth d (fun z => (hq z).differentiableAt) (fun z => ?_) ?_ (contDiff_der hφ d) (compact_der hc d)
-    · rw [(hq z).fderiv, ContinuousLinearMap.smul_apply, hLd, smul_eq_mul]
+    · rw [(hq z).fderiv, smul_apply, hLd, smul_eq_mul]
     · exact (hcont.add continuous_const).mul continuous_const
   have h1 : ContDiff ℝ 1 φ := hφ.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
   have s2 : ∫ z, (height e x₀ z + σ) * der φ d z = -∫ z, n * φ z := by

@@ -773,8 +773,8 @@ lemma fderiv_testfn (τ : Z2) (x₀ : ℂ) {g : ℝ → ℝ} (hg : ContDiff ℝ 
       (g (upL τ (z - x₀)) • (deriv rho (alL τ (z - x₀)) • alL τ) +
         rho (alL τ (z - x₀)) • (deriv g (upL τ (z - x₀)) • upL τ)) z := b1.mul b2
   rw [testfn_eq, h.fderiv]
-  simp only [ContinuousLinearMap.add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
-    Function.comp_apply, upL_apply, alL_apply]
+  simp only [add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
+    upL_apply, alL_apply]
   ring
 
 lemma tsupport_testfn {τ : Z2} (hτ : toC τ ≠ 0) (x₀ : ℂ) {g : ℝ → ℝ} {A : ℝ} (hgs : tsupport g ⊆ Icc (-A) A) :
@@ -884,7 +884,7 @@ lemma flux_line {τ : Z2} (hτ : toC τ ≠ 0) (x₀ : ℂ) {v : Z2 → ℤ} (hp
 
 /-- The weak equation tested on a function of the height. -/
 lemma weak_pre {τ : Z2} (hτ : toC τ ≠ 0) (x₀ : ℂ) (H : ℝ) {v : Z2 → ℤ} (hper : ∀ x, v (x + τ) = v x)
-    (hin : ∀ x, |height (normal τ) x₀ (toC x)| < H → inflow v x = 1) {A : ℝ} (hA0 : 0 ≤ A)
+    (hin : ∀ x, |height (normal τ) x₀ (toC x)| < H → inflow v x = 1) {A : ℝ} (_hA0 : 0 ≤ A)
     (hA : A + ‖toC τ‖ + 6 ≤ H) (g : ℝ → ℝ) (hg : ContDiff ℝ 1 g) (hgs : tsupport g ⊆ Icc (-A) A) :
     ∫ h, deriv g h * wbar τ x₀ v h = -∫ h, g h := by
   have hp : 0 < ‖toC τ‖ := norm_pos_iff.2 hτ
@@ -1340,7 +1340,7 @@ lemma flux {τ : Z2} (hτ : toC τ ≠ 0) (x₀ : ℂ) (σ : ℝ) {v : Z2 → �
   linarith
 
 /-- The average of `e · B` over a disk of radius `T` is what `SlabAverage` bounds. -/
-lemma mean_beta {τ : Z2} (hτ : toC τ ≠ 0) (x₀ : ℂ) (v : Z2 → ℤ) {C A a E T : ℝ} (hC : 0 ≤ C) (hT : 0 < T)
+lemma mean_beta {τ : Z2} (hτ : toC τ ≠ 0) (x₀ : ℂ) (v : Z2 → ℤ) {C A a E T : ℝ} (_hC : 0 ≤ C) (hT : 0 < T)
     (hB : ∀ z, Off z → |height (normal τ) x₀ z| ≤ A → ‖errStar v z‖ ≤ C) (hTA : a + T ≤ A)
     (hav : ∀ z, |height (normal τ) x₀ z| ≤ a → ‖∫ y, psiT T (y - z) • errStar v y‖ ≤ E)
     {h t : ℝ} (hh : |h| ≤ a) : |∫ y, psiT T y * beta τ v C (pt τ x₀ h t + y)| ≤ E := by

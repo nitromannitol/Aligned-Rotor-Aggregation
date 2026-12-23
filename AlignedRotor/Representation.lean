@@ -61,7 +61,7 @@ theorem integral_holomorphic_gradC {S : Set ℂ} {Φ : ℂ → ℂ} {ψ : ℂ �
       have d := d1.mul d2
       have e : fderiv ℝ F ζ = _ := d.fderiv
       rw [e, gradC_eq, Complex.mk_eq_add_mul_I]
-      simp only [pd, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+      simp only [pd, add_apply, smul_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.toSpanSingleton_apply, Complex.ofRealCLM_apply,
         smul_eq_mul, one_mul]
       linear_combination (-(ψ ζ : ℂ) * deriv Φ ζ) * Complex.I_sq

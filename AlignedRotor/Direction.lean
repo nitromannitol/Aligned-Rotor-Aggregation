@@ -185,7 +185,7 @@ lemma sq_le_of_dvd {a b v0 v1 : ℤ} (hab : IsCoprime a b) (hv : v0 ≠ 0 ∨ v1
   · exact key _ hm h (by nlinarith [sq_nonneg (a * v1 - b * v0)])
 
 /-- A point `(g₁ + i g₂) / N` of the unit circle is `w² / |w|²` with `w = a + i b` primitive. -/
-lemma exists_primitive_sqrt (g1 g2 N : ℤ) (hN : 0 < N) (h : g1 ^ 2 + g2 ^ 2 = N ^ 2) :
+lemma exists_primitive_sqrt (g1 g2 N : ℤ) (_hN : 0 < N) (h : g1 ^ 2 + g2 ^ 2 = N ^ 2) :
     ∃ a b : ℤ, IsCoprime a b ∧ N * (a ^ 2 - b ^ 2) = g1 * (a ^ 2 + b ^ 2) ∧
       N * (2 * a * b) = g2 * (a ^ 2 + b ^ 2) := by
   have h0 : ∃ x y : ℤ, (x ≠ 0 ∨ y ≠ 0) ∧ N * (x ^ 2 - y ^ 2) = g1 * (x ^ 2 + y ^ 2) ∧

@@ -65,7 +65,7 @@ theorem trace_quad {e : ℂ} (he : ‖e‖ = 1) (x₀ : ℂ) (σ : ℝ) (z : ℂ
     fderiv ℝ (fderiv ℝ fun w => quad σ (height e x₀ w)) z 1 1 +
       fderiv ℝ (fderiv ℝ fun w => quad σ (height e x₀ w)) z Complex.I Complex.I = 1 := by
   have h := sq_add_sq_of_norm he
-  simp only [fderiv_fderiv_quad, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, lin_apply,
+  simp only [fderiv_fderiv_quad, ContinuousLinearMap.smulRight_apply, smul_apply, lin_apply,
     Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im, smul_eq_mul]
   linear_combination h
 

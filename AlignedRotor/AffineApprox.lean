@@ -278,7 +278,7 @@ theorem reflected_test {G : Agg} {y : ℂ} {K ρ R δ : ℝ} (hf : IsField K ρ 
   rw [norm_neg, Complex.norm_conj]
   linarith
 
-theorem trivial_test {K ρ R : ℝ} {b : ℂ → ℂ} (hb : IsField K ρ b) (hR : 0 ≤ R) {φ : ℂ → ℝ} (hφ : Continuous φ)
+theorem trivial_test {K ρ R : ℝ} {b : ℂ → ℂ} (hb : IsField K ρ b) (hR : 0 ≤ R) {φ : ℂ → ℝ} (_hφ : Continuous φ)
     (hs : tsupport φ ⊆ closedBall 0 (2 * R)) (h1 : ∀ ζ, |φ ζ| ≤ 1) :
     ‖∫ ζ, (φ ζ : ℂ) * b ζ‖ ≤ K * (Real.pi * (2 * R) ^ 2) := by
   have z : ∀ ζ ∉ closedBall (0 : ℂ) (2 * R), (φ ζ : ℂ) * b ζ = 0 := by

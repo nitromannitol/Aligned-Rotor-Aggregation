@@ -298,7 +298,7 @@ theorem line_lipschitz (g : ℤ → ℝ) (L s t : ℝ) (hst : s ≤ t)
     exact mul_le_mul_of_nonneg_right (hg _ le_rfl hfl) (by linarith)
   · have chain : ∀ n : ℤ, ⌊s⌋ + 1 ≤ n → n ≤ ⌊t⌋ → |g n - g (⌊s⌋ + 1)| ≤ L * ((n : ℝ) - (⌊s⌋ + 1 : ℤ)) := by
       intro n hn
-      induction n, hn using Int.le_induction with
+      induction n, hn using Int.leInduction with
       | base => intro _; simp
       | succ n hn ih =>
         intro hnt

@@ -279,7 +279,7 @@ theorem sum_turn [NeZero m] : ∑ k, turn (l.d (k - 1)) (l.d k) = 4 := by
     have h1 : sec z 0 1 = toC (step (e 0)) := by
       rw [sec, ← toC_sub, hstep 0 (by omega), add_sub_cancel_left]
     have h2 : toC (step 0) = 1 := by
-      apply Complex.ext <;> simp [toC, step, Matrix.vecHead, Matrix.vecTail]
+      apply Complex.ext <;> simp [toC, step]
     have h3 : e 0 ≠ 0 + 2 := by
       intro h
       have h4 := l.no_reversal 1
@@ -310,7 +310,7 @@ theorem sum_turn [NeZero m] : ∑ k, turn (l.d (k - 1)) (l.d k) = 4 := by
     exact_mod_cast this
   -- the two turns not met by the secants
   rw [sum_zmod m]
-  rw [show Finset.range m = Finset.range ((n - 1) + 1 + 1) by congr 1 <;> omega]
+  rw [show Finset.range m = Finset.range ((n - 1) + 1 + 1) by congr 1]
   rw [Finset.sum_range_succ', Finset.sum_range_succ']
   have t0 : turn (l.d (((0 : ℕ) : ZMod m) - 1)) (l.d ((0 : ℕ) : ZMod m)) = 1 := by
     rw [Nat.cast_zero, zero_sub, l.d_neg_one, l.east]
@@ -371,7 +371,7 @@ theorem wt_vertical (f y : Z2) (e : Fin 4) : wt f y e - wt (f - step 1) y e
 
 theorem wt_height (f y : Z2) (e : Fin 4) (h : f 0 < y 0) :
     wt f y e = (if f 1 < (y + step e) 1 then 1 else 0) - (if f 1 < y 1 then 1 else 0) := by
-  fin_cases e <;> simp [wt, step, h, Matrix.vecHead, Matrix.vecTail] <;> split_ifs <;> omega
+  fin_cases e <;> simp [wt, step, h] <;> split_ifs <;> omega
 
 /-- The winding number of the circuit about the face `f`. -/
 def wind [NeZero m] (f : Z2) : ℤ := ∑ k, wt f (l.x k) (l.d k)
@@ -737,7 +737,7 @@ theorem exists_halfplane {p q v : Z2} (hv : v ∈ Set.Icc p q \ inner p q) :
     omega
   · refine key (-I) (neg_ne_zero.2 I_ne_zero) fun w hw => ?_
     have : w 0 ≤ q 0 := hw.2 0
-    simp only [toC, mul_im, neg_re, neg_im, I_re, I_im, sub_re, sub_im, neg_zero, zero_mul, zero_add, neg_mul,
+    simp only [toC, mul_im, neg_im, I_re, I_im, sub_re, sub_im, zero_mul, zero_add, neg_mul,
       one_mul, neg_sub]
     rw [sub_nonneg, Int.cast_le]
     omega
@@ -748,7 +748,7 @@ theorem exists_halfplane {p q v : Z2} (hv : v ∈ Set.Icc p q \ inner p q) :
     omega
   · refine key (-1) (neg_ne_zero.2 one_ne_zero) fun w hw => ?_
     have : w 1 ≤ q 1 := hw.2 1
-    simp only [toC, neg_mul, one_mul, neg_im, sub_im, neg_sub]
+    simp only [toC, neg_mul, one_mul, sub_im, neg_sub]
     rw [sub_nonneg, Int.cast_le]
     omega
 
@@ -1070,7 +1070,7 @@ theorem inner_step {p q w : Z2} (hw : w ∈ inner p q) (d : Fin 4) : w + step d 
   have h1 := hw 1
   have key : ∀ i, p i ≤ (w + step d) i ∧ (w + step d) i ≤ q i := by
     rw [Fin.forall_fin_two]
-    fin_cases d <;> simp [step, Matrix.vecHead, Matrix.vecTail] <;> omega
+    fin_cases d <;> simp [step] <;> omega
   exact ⟨fun i => (key i).1, fun i => (key i).2⟩
 
 theorem inner_mem {p q w : Z2} (hw : w ∈ inner p q) : w ∈ Set.Icc p q :=
@@ -1584,7 +1584,7 @@ theorem volume_near {h : ℝ} (hh : 1 ≤ h) (x : Z2) : volume.real (near h x) �
     have := volume_holding (by linarith : (0 : ℝ) ≤ h) x
     rw [measureReal_def, htop, ENNReal.toReal_top] at this
     exact absurd this (by positivity)
-  rw [near, measureReal_diff sub (measurableSet_holding _ _) fin, volume_holding (by linarith), volume_holding (by linarith)]
+  rw [near, measureReal_sdiff sub (measurableSet_holding _ _) fin, volume_holding (by linarith), volume_holding (by linarith)]
   nlinarith
 
 theorem integral_holding {T : ℝ} (hT : 0 < T) (z : ℂ) (x : Z2) :
@@ -1807,7 +1807,7 @@ theorem EnergyAverage_holds : EnergyAverage := by
     intro x
     rw [integral_indicator (measurableSet_near _ _)]
     have fin : volume (near (T / 3) x) ≠ ⊤ := by
-      refine ne_top_of_le_ne_top ?_ (measure_mono Set.diff_subset)
+      refine ne_top_of_le_ne_top ?_ (measure_mono Set.sdiff_subset)
       intro htop
       have := volume_holding (by positivity : (0 : ℝ) ≤ T / 3) x
       rw [measureReal_def, htop, ENNReal.toReal_top] at this

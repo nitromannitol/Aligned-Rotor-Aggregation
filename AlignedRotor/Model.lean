@@ -45,7 +45,7 @@ lemma abs_radial_sub_le {r u : ℝ} (hr : 0 < r) (hu : 0 ≤ u) (hur : u ≤ r /
     _ = u ^ 3 / r := by rw [hux]; field_simp
 
 /-- The error terms of the expansion, added up. -/
-lemma abs_assembly {h D κ m σ E0 E1 R : ℝ} (hκ : 0 ≤ κ) (hm0 : 0 ≤ m) (hm1 : m ≤ 1) (h1h : 1 ≤ h) (hD : 0 ≤ D)
+lemma abs_assembly {h D κ m σ E0 E1 R : ℝ} (_hκ : 0 ≤ κ) (hm0 : 0 ≤ m) (hm1 : m ≤ 1) (h1h : 1 ≤ h) (hD : 0 ≤ D)
     (hDh : 2 * D ≤ h) (hE0 : |E0| ≤ κ * m) (hσ : |σ| ≤ h) (hE1 : |E1| ≤ m) (hR : |R| ≤ h * m) :
     |h * E0 + E0 ^ 2 / 2 + σ * E0 - (2 * D + h) * E1 - E1 ^ 2 / 2 - R| ≤ (κ ^ 2 / 2 + 2 * κ + 4) * m * h := by
   have hh0 : 0 ≤ h := by linarith
